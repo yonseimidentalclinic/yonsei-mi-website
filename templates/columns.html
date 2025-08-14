@@ -1,0 +1,27 @@
+    <!-- templates/columns.html -->
+    {% extends "layout.html" %}
+    {% block title %}치과 상식 - 연세미치과{% endblock %}
+    {% block content %}
+    <div class="container py-4">
+        <div class="p-4 p-md-5 mb-4 rounded-3 bg-light"><h1 class="display-5 fw-bold">치과 상식</h1><p class="col-md-8 fs-5">알아두면 쓸모있는 유용한 치과 상식을 알려드립니다.</p></div>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for column in columns %}
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <a href="{{ url_for('column_detail', column_id=column.id) }}">
+                        <img src="{{ column.imageUrl if column.imageUrl else 'https://placehold.co/600x400/eee/ccc?text=Image' }}" class="card-img-top" alt="{{ column.title }}" style="aspect-ratio: 16 / 10; object-fit: cover;">
+                    </a>
+                    <div class="card-body">
+                        <h5 class="card-title">{{ column.title }}</h5>
+                        <p class="card-text text-muted"><small>작성자: {{ column.author }}</small></p>
+                    </div>
+                    <div class="card-footer text-muted"><small>{{ column.timestamp.strftime('%Y-%m-%d') }}</small></div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12"><p class="text-center">등록된 칼럼이 없습니다.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endblock %}
+    

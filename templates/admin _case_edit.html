@@ -1,0 +1,31 @@
+    <!-- templates/admin_case_edit.html -->
+    {% extends "admin_layout.html" %}
+    {% block title %}치료 사례 수정{% endblock %}
+    {% block content %}
+    <h2 class="mb-4">'{{ case.title }}' 수정</h2>
+    <div class="card">
+        <div class="card-body">
+            <form action="{{ url_for('edit_case', case_id=case.id) }}" method="post" enctype="multipart/form-data">
+                <div class="mb-3"><label for="title" class="form-label">제목</label><input type="text" class="form-control" id="title" name="title" value="{{ case.title }}" required></div>
+                <div class="mb-3"><label for="description" class="form-label">설명</label><textarea class="form-control" id="description" name="description" rows="5">{{ case.description }}</textarea></div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="before_image" class="form-label">치료 전(Before) 사진</label>
+                        {% if case.before_image_url %}<img src="{{ case.before_image_url }}" class="img-thumbnail d-block mb-2" width="150">{% endif %}
+                        <input class="form-control" type="file" id="before_image" name="before_image" accept="image/*">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="after_image" class="form-label">치료 후(After) 사진</label>
+                        {% if case.after_image_url %}<img src="{{ case.after_image_url }}" class="img-thumbnail d-block mb-2" width="150">{% endif %}
+                        <input class="form-control" type="file" id="after_image" name="after_image" accept="image/*">
+                    </div>
+                </div>
+                <div class="d-flex justify-content-end">
+                    <a href="{{ url_for('admin_cases') }}" class="btn btn-secondary me-2">취소</a>
+                    <button type="submit" class="btn btn-primary">수정 완료</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% endblock %}
+    

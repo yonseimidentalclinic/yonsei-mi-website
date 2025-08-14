@@ -1,0 +1,135 @@
+<!-- templates/admin_schedule.html -->
+{% extends "admin_layout.html" %}
+{% block title %}예약 스케줄 관리{% endblock %}
+{% block content %}
+<h2 class="mb-4">예약 스케줄 관리</h2>
+<p>날짜를 선택하여 시간대별로 예약을 열거나 마감할 수 있습니다.</p>
+
+<div class="card">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4">
+                <label for="schedule-date" class="form-label">날짜 선택</label>
+                <input type="date" id="schedule-date" class="form-control" value="{{ today }}">
+            </div>
+        </div>
+        <hr>
+        <h5>선택된 날짜: <span id="selected-date-display"></span></h5>
+        <div id="time-slots-container" class="d-flex flex-wrap gap-2 mt-3">
+            <!-- 시간대별 버튼이 여기에 동적으로 생성됩니다. -->
+        </div>
+        <div id="loading-spinner" class="spinner-border text-primary mt-3" role="status" style="display: none;">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const dateInput = document.getElementById('schedule-date');
+        const slotsContainer = document.getElementById('time-slots-container');
+        const dateDisplay = document.getElementById('selected-date-display');
+        const spinner = document.getElementById('loading-spinner');
+        
+        // ★★★ app.py와 동일하게 30분 단위 시간 목록으로 변경 ★★★
+        const defaultTimeSlots = [
+            "10:00", "10:30", "11:00", "11:30", 
+            "14:00", "14:30", "15:00", "15:30", 
+            "16:00", "16:30", "17:00", "17:30"
+        ];
+
+        async function fetchSchedule(date) {
+            spinner.style.display = 'block';
+            slotsContainer.innerHTML = '';
+            dateDisplay.textContent = date;
+            try {
+                const response = await fetch(`/api/available_slots/${date}`);
+                if (!response.ok) throw new Error('Network response was not ok');
+                const schedule = await response.json();
+                renderSlots(schedule);
+            } catch (error) {
+                console.error('Error fetching schedule:', error);
+                slotsContainer.innerHTML = '<div class="alert alert-danger">스케줄을 불러오는 데 실패했습니다.</div>';
+            } finally {
+                spinner.style.display = 'none';
+            }
+        }
+
+        function renderSlots(schedule) {
+            slotsContainer.innerHTML = '';
+            defaultTimeSlots.forEach(time => {
+                // DB에 해당 날짜의 스케줄이 없으면 'open'으로 간주합니다.
+                const status = schedule[time] || 'open';
+                const btn = document.createElement('button');
+                btn.dataset.time = time;
+                btn.textContent = time;
+
+                updateButtonStatus(btn, status);
+                
+                btn.addEventListener('click', () => toggleSlotStatus(btn, time));
+                slotsContainer.appendChild(btn);
+            });
+        }
+        
+        function updateButtonStatus(button, status) {
+            button.className = 'btn'; // 클래스 초기화
+            button.disabled = false; // 버튼 활성화 초기화
+            button.textContent = button.dataset.time; // 텍스트 초기화
+
+            switch(status) {
+                case 'open':
+                    button.classList.add('btn-success');
+                    button.title = '클릭하여 예약 마감';
+                    break;
+                case 'closed':
+                    button.classList.add('btn-secondary');
+                    button.title = '클릭하여 예약 오픈';
+                    break;
+                case 'full':
+                    button.classList.add('btn-danger');
+                    button.disabled = true;
+                    button.textContent = `${button.dataset.time} (예약됨)`;
+                    button.title = '환자가 예약한 시간입니다.';
+                    break;
+                default: // DB에 없는 시간 (open으로 간주)
+                    button.classList.add('btn-success');
+                    button.title = '클릭하여 예약 마감';
+                    break;
+            }
+        }
+
+        async function toggleSlotStatus(button, time) {
+            const currentDate = dateInput.value;
+            // 현재 버튼 상태를 정확히 파악
+            let currentStatus;
+            if (button.classList.contains('btn-success')) currentStatus = 'open';
+            else if (button.classList.contains('btn-secondary')) currentStatus = 'closed';
+            else return; // 'full' 상태는 변경 불가
+
+            const newStatus = currentStatus === 'open' ? 'closed' : 'open';
+
+            try {
+                const response = await fetch('/admin/schedule/update', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ date: currentDate, time: time, status: newStatus })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    updateButtonStatus(button, newStatus);
+                } else {
+                    alert('업데이트에 실패했습니다: ' + result.error);
+                }
+            } catch (error) {
+                console.error('Error updating schedule:', error);
+                alert('서버 통신 중 오류가 발생했습니다.');
+            }
+        }
+
+        dateInput.addEventListener('change', () => fetchSchedule(dateInput.value));
+        fetchSchedule(dateInput.value);
+    });
+</script>
+{% endblock %}

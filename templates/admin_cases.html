@@ -1,0 +1,46 @@
+    <!-- templates/admin_cases.html -->
+    {% extends "admin_layout.html" %}
+    {% block title %}치료 사례 관리{% endblock %}
+    {% block content %}
+    <h2 class="mb-4">치료 사례 관리</h2>
+    <div class="card mb-4">
+        <div class="card-header">새 치료 사례 등록</div>
+        <div class="card-body">
+            <form action="{{ url_for('add_case') }}" method="post" enctype="multipart/form-data">
+                <div class="mb-3"><label for="title" class="form-label">제목</label><input type="text" class="form-control" id="title" name="title" required></div>
+                <div class="mb-3"><label for="description" class="form-label">설명</label><textarea class="form-control" id="description" name="description" rows="5"></textarea></div>
+                <div class="row">
+                    <div class="col-md-6 mb-3"><label for="before_image" class="form-label">치료 전(Before) 사진</label><input class="form-control" type="file" id="before_image" name="before_image" accept="image/*" required></div>
+                    <div class="col-md-6 mb-3"><label for="after_image" class="form-label">치료 후(After) 사진</label><input class="form-control" type="file" id="after_image" name="after_image" accept="image/*" required></div>
+                </div>
+                <button type="submit" class="btn btn-primary">등록하기</button>
+            </form>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header">등록된 치료 사례 목록</div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead><tr><th>치료 전</th><th>치료 후</th><th>제목</th><th>관리</th></tr></thead>
+                    <tbody>
+                        {% for case in cases %}
+                        <tr>
+                            <td><img src="{{ case.before_image_url }}" class="img-thumbnail" style="width: 100px; height: 100px; object-fit: cover;"></td>
+                            <td><img src="{{ case.after_image_url }}" class="img-thumbnail" style="width: 100px; height: 100px; object-fit: cover;"></td>
+                            <td>{{ case.title }}</td>
+                            <td>
+                                <a href="{{ url_for('edit_case', case_id=case.id) }}" class="btn btn-secondary btn-sm">수정</a>
+                                <a href="{{ url_for('delete_case', case_id=case.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('정말로 삭제하시겠습니까?');">삭제</a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="4" class="text-center">등록된 치료 사례가 없습니다.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endblock %}
+    

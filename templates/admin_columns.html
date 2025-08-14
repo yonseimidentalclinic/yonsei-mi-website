@@ -1,0 +1,30 @@
+    <!-- templates/admin_columns.html -->
+    {% extends "admin_layout.html" %}
+    {% block title %}치과 상식 관리{% endblock %}
+    {% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>치과 상식 관리</h2>
+        <a href="{{ url_for('new_column') }}" class="btn btn-primary">새 칼럼 작성</a>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <ul class="list-group list-group-flush">
+                {% for column in columns %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1">{{ column.title }}</h5>
+                        <small class="text-muted">작성자: {{ column.author }} | 작성일: {{ column.timestamp.strftime('%Y-%m-%d') }}</small>
+                    </div>
+                    <div>
+                        <a href="{{ url_for('edit_column', column_id=column.id) }}" class="btn btn-secondary btn-sm">수정</a>
+                        <a href="{{ url_for('delete_column', column_id=column.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('정말로 삭제하시겠습니까?');">삭제</a>
+                    </div>
+                </li>
+                {% else %}
+                <li class="list-group-item text-center">작성된 칼럼이 없습니다.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% endblock %}
+    

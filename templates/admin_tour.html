@@ -1,0 +1,62 @@
+    <!-- templates/admin_tour.html -->
+    {% extends "admin_layout.html" %}
+    {% block title %}병원 둘러보기 관리{% endblock %}
+    {% block content %}
+    <h2 class="mb-4">병원 둘러보기 관리</h2>
+
+    <!-- 새 공간 추가 폼 -->
+    <div class="card mb-4">
+        <div class="card-header">새 공간 추가</div>
+        <div class="card-body">
+            <form action="{{ url_for('add_tour_room') }}" method="post" enctype="multipart/form-data">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="name" class="form-label">공간 이름 (예: 대기실)</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="order" class="form-label">표시 순서</label>
+                        <input type="number" class="form-control" id="order" name="order" value="10" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="image" class="form-label">대표 이미지</label>
+                        <input class="form-control" type="file" id="image" name="image" accept="image/*" required>
+                    </div>
+                    <div class="col-12">
+                        <label for="description" class="form-label">간단한 설명</label>
+                        <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-3">추가하기</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 공간 목록 -->
+    <div class="card">
+        <div class="card-header">등록된 공간 목록 (숫자가 낮을수록 먼저 보입니다)</div>
+        <div class="card-body">
+            <ul class="list-group">
+                {% for room in tour_list %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <span class="badge bg-primary rounded-pill me-3">{{ room.order }}</span>
+                        <img src="{{ room.imageUrl if room.imageUrl else 'https://placehold.co/60x60/eee/ccc?text=No+Image' }}" alt="{{ room.name }}" class="rounded me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                        <div>
+                            <h5 class="mb-1">{{ room.name }}</h5>
+                            <small class="text-muted">{{ room.description|truncate(80) }}</small>
+                        </div>
+                    </div>
+                    <div>
+                        <a href="{{ url_for('edit_tour_room', room_id=room.id) }}" class="btn btn-secondary btn-sm me-2">수정</a>
+                        <a href="{{ url_for('delete_tour_room', room_id=room.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('정말로 이 공간을 삭제하시겠습니까?');">삭제</a>
+                    </div>
+                </li>
+                {% else %}
+                <li class="list-group-item text-center">등록된 공간이 없습니다.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% endblock %}
+    

@@ -1,0 +1,22 @@
+<!-- templates/notices.html -->
+{% extends "layout.html" %}
+
+{% block title %}공지사항 - 연세미치과{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">공지사항</h2>
+
+<div class="list-group">
+    <!-- app.py에서 전달받은 notices 리스트를 반복해서 보여줍니다. -->
+    {% for notice in notices %}
+    <a href="{{ url_for('notice_detail', notice_id=notice.id) }}" class="list-group-item list-group-item-action">
+        <div class="d-flex w-100 justify-content-between">
+            <h5 class="mb-1">{{ notice.title }}</h5>
+            <small>{{ notice.timestamp.strftime('%Y-%m-%d') }}</small>
+        </div>
+    </a>
+    {% else %}
+    <p class="text-center">등록된 공지사항이 없습니다.</p>
+    {% endfor %}
+</div>
+{% endblock %}

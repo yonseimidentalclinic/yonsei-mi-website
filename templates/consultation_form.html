@@ -1,0 +1,23 @@
+    <!-- templates/consultation_form.html -->
+    {% extends "layout.html" %}
+    {% block title %}새 상담 글쓰기 - 연세미치과{% endblock %}
+    {% block content %}
+    <h2>새 1:1 상담 글쓰기</h2>
+    <p>상담 내용은 관리자만 확인할 수 있으니 안심하고 작성해주세요.</p>
+    <div class="card">
+        <div class="card-body">
+            <form action="{{ url_for('new_consultation') }}" method="post">
+                <div class="mb-3">
+                    <label for="title" class="form-label">제목</label>
+                    <input type="text" class="form-control" id="title" name="title" required>
+                </div>
+                <div class="mb-3">
+                    <label for="question" class="form-label">문의 내용</label>
+                    <textarea class="form-control" id="question" name="question" rows="10" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">상담 접수</button>
+            </form>
+        </div>
+    </div>
+    {% endblock %}
+    

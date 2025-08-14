@@ -1,0 +1,85 @@
+<!-- templates/admin_page_edit.html -->
+{% extends "admin_layout.html" %}
+
+{% block title %}{{ page_title }} 수정{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">{{ page_title }} 페이지 수정</h2>
+
+<div class="card">
+    <div class="card-body">
+        <!-- 파일을 업로드하려면 form 태그에 반드시 enctype="multipart/form-data" 속성이 필요합니다. -->
+        <form action="{{ url_for('edit_page', page_name=page_name) }}" method="post" enctype="multipart/form-data">
+            
+            <!-- 1. 페이지 내용 편집기 -->
+            <div class="mb-3">
+                <label for="content-editor" class="form-label fw-bold">페이지 내용</label>
+                <!-- app.py에서 전달받은 기존 페이지 내용을 표시합니다. -->
+                <textarea class="form-control" id="content-editor" name="content" rows="20">{{ page_content|safe }}</textarea>
+            </div>
+            
+            <hr class="my-4">
+
+            <!-- 2. 대표 이미지 관리 -->
+            <div class="mb-3">
+                <label for="image" class="form-label fw-bold">대표 이미지</label>
+                
+                <!-- 기존 이미지가 있는 경우, 미리보기와 삭제 체크박스를 보여줍니다. -->
+                {% if image_url %}
+                <div class="mb-2 p-3 border rounded bg-light">
+                    <p class="mb-1"><small><strong>현재 이미지:</strong></small></p>
+                    <img src="{{ image_url }}" alt="Current Image" class="img-thumbnail mb-2" width="200">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="delete_image" id="delete_image">
+                        <label class="form-check-label" for="delete_image">
+                            이 이미지 삭제하기
+                        </label>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- 새 이미지를 업로드하는 파일 입력 필드 -->
+                <input class="form-control" type="file" id="image" name="image" accept="image/*">
+                <div class="form-text">새 이미지를 업로드하면 기존 이미지는 자동으로 교체됩니다.</div>
+            </div>
+
+            <hr class="my-4">
+
+            <!-- 3. 저장/취소 버튼 -->
+            <div class="d-flex justify-content-end">
+                <a href="{{ url_for('admin_pages') }}" class="btn btn-secondary me-2">취소</a>
+                <button type="submit" class="btn btn-primary">저장하기</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- 이 페이지에서만 사용할 스크립트 -->
+<script>
+    // HTML 문서가 완전히 준비되면 SunEditor를 생성합니다.
+    document.addEventListener('DOMContentLoaded', function() {
+        SUNEDITOR.create('content-editor', {
+            // 에디터 높이
+            height: 600,
+            // 에디터 툴바에 표시할 버튼 목록
+            buttonList: [
+                ['undo', 'redo'],
+                ['font', 'fontSize', 'formatBlock'],
+                ['paragraphStyle', 'blockquote'],
+                ['bold', 'underline', 'italic', 'strike', 'subscript', 'superscript'],
+                ['fontColor', 'hiliteColor', 'textStyle'],
+                ['removeFormat'],
+                ['outdent', 'indent'],
+                ['align', 'horizontalRule', 'list', 'lineHeight'],
+                ['table', 'link', 'image'],
+                ['fullScreen', 'showBlocks', 'codeView'],
+                ['preview', 'print']
+            ],
+            // admin_layout.html에 포함된 한국어 언어팩을 사용합니다.
+            lang: SUNEDITOR_LANG['ko']
+        });
+    });
+</script>
+{% endblock %}

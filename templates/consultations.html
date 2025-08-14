@@ -1,0 +1,29 @@
+    <!-- templates/consultations.html -->
+    {% extends "layout.html" %}
+    {% block title %}1:1 온라인 상담 - 연세미치과{% endblock %}
+    {% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>나의 1:1 상담 내역</h2>
+        <a href="{{ url_for('new_consultation') }}" class="btn btn-primary">새 상담 글쓰기</a>
+    </div>
+    <div class="list-group">
+        {% for consult in consultations %}
+        <a href="#" class="list-group-item list-group-item-action">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">{{ consult.title }}</h5>
+                <small>{{ consult.timestamp.strftime('%Y-%m-%d') }}</small>
+            </div>
+            <p class="mb-1">질문: {{ consult.question|truncate(100) }}</p>
+            <small>상태: <span class="badge {{ 'bg-danger' if consult.status == '답변대기' else 'bg-success' }}">{{ consult.status }}</span></small>
+            {% if consult.status == '답변완료' %}
+            <div class="alert alert-info mt-2" role="alert">
+                <strong>답변:</strong> {{ consult.answer }}
+            </div>
+            {% endif %}
+        </a>
+        {% else %}
+        <p class="text-center">작성한 상담 내역이 없습니다.</p>
+        {% endfor %}
+    </div>
+    {% endblock %}
+    

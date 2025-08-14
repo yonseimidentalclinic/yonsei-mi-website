@@ -1,0 +1,88 @@
+<!-- templates/admin_inquiries.html -->
+{% extends "admin_layout.html" %}
+
+{% block title %}온라인 문의 관리{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">온라인 문의 관리</h2>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col" style="width: 15%;">접수일시</th>
+                        <th scope="col" style="width: 10%;">이름</th>
+                        <th scope="col" style="width: 15%;">연락처</th>
+                        <th scope="col">문의 내용</th>
+                        <th scope="col" style="width: 15%;">상태</th>
+                        <th scope="col" style="width: 10%;">관리</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for inquiry in inquiries %}
+                    <tr>
+                        <td>{{ inquiry.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ inquiry.name }}</td>
+                        <td>{{ inquiry.phone }}</td>
+                        <td style="white-space: pre-wrap;">{{ inquiry.message }}</td>
+                        <td>
+                            <!-- ★ 상태 변경 드롭다운 메뉴 ★ -->
+                            <form action="{{ url_for('update_inquiry_status', inquiry_id=inquiry.id) }}" method="post" class="d-inline">
+                                <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                                    <option value="답변대기" {% if inquiry.status == '답변대기' %}selected{% endif %}>답변대기</option>
+                                    <option value="답변완료" {% if inquiry.status == '답변완료' %}selected{% endif %}>답변완료</option>
+                                </select>
+                            </form>
+                        </td>
+                        <td>
+                            <!-- ★ 답변하기 버튼 (모달 트리거) ★ -->
+                            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#replyModal-{{ inquiry.id }}">
+                                답변
+                            </button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center">접수된 문의가 없습니다.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ★ 답변 작성 모달 (각 문의별로 생성) ★ -->
+{% for inquiry in inquiries %}
+<div class="modal fade" id="replyModal-{{ inquiry.id }}" tabindex="-1" aria-labelledby="replyModalLabel-{{ inquiry.id }}" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="replyModalLabel-{{ inquiry.id }}">'{{ inquiry.name }}'님의 문의에 답변하기</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="{{ url_for('reply_inquiry', inquiry_id=inquiry.id) }}" method="post">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label"><strong>문의 내용:</strong></label>
+                        <p style="white-space: pre-wrap;">{{ inquiry.message }}</p>
+                    </div>
+                    <hr>
+                    <div class="mb-3">
+                        <label for="reply-{{ inquiry.id }}" class="form-label"><strong>답변 내용:</strong></label>
+                        <textarea class="form-control" id="reply-{{ inquiry.id }}" name="reply" rows="8" placeholder="답변을 입력하세요...">{{ inquiry.reply if inquiry.reply }}</textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+                    <button type="submit" class="btn btn-primary">답변 저장</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}

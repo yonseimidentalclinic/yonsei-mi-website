@@ -1,0 +1,53 @@
+<!-- templates/directions.html -->
+{% extends "layout.html" %}
+{% block title %}오시는 길 - 연세미치과{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="p-4 p-md-5 mb-4 rounded-3 bg-light">
+        <h1 class="display-5 fw-bold">오시는 길</h1>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <!-- Google Map이 표시될 영역 -->
+                    <div id="map" class="w-full rounded" style="height: 450px;"></div>
+                    
+                    <div class="mt-4">
+                        <h4>연세미치과</h4>
+                        <ul class="list-unstyled">
+                            <li><strong>주소:</strong> 경기도 고양시 일산동구 일산로 46 (백석동)</li>
+                            <li><strong>전화:</strong> 031-905-7285</li>
+                            <li><strong>주차:</strong> 건물 내 주차장 이용 가능</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function initMap() {
+        // ★★★ 병원 위치 좌표 (경기도 고양시 일산동구 일산로 46) ★★★
+        const hospitalLocation = { lat: 37.6795, lng: 126.7845 };
+
+        const map = new google.maps.Map(document.getElementById("map"), {
+            zoom: 17,
+            center: hospitalLocation,
+        });
+
+        const marker = new google.maps.Marker({
+            position: hospitalLocation,
+            map: map,
+            title: "연세미치과",
+        });
+    }
+</script>
+<script async defer
+    src="https://maps.googleapis.com/maps/api/js?key={{ api_key }}&callback=initMap">
+</script>
+{% endblock %}

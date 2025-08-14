@@ -1,0 +1,27 @@
+<!-- templates/search_results.html -->
+{% extends "layout.html" %}
+{% block title %}'{{ query }}' 검색 결과 - 연세미치과{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4">'<span class="text-primary">{{ query }}</span>'에 대한 검색 결과입니다. (총 {{ results|length }}건)</h2>
+
+    {% if results %}
+        <div class="list-group">
+            {% for result in results %}
+            <a href="{{ result.url }}" class="list-group-item list-group-item-action">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">{{ result.title }}</h5>
+                    <span class="badge bg-secondary">{{ result.type }}</span>
+                </div>
+                <p class="mb-1 text-muted">{{ result.content }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center p-5 bg-light rounded">
+            <p class="lead">검색된 내용이 없습니다.</p>
+            <p>다른 검색어로 다시 시도해보세요.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

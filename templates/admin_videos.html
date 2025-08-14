@@ -1,0 +1,32 @@
+    <!-- templates/admin_videos.html -->
+    {% extends "admin_layout.html" %}
+    {% block title %}영상 갤러리 관리{% endblock %}
+    {% block content %}
+    <h2 class="mb-4">영상 갤러리 관리</h2>
+    <div class="card mb-4">
+        <div class="card-header">새 영상 추가</div>
+        <div class="card-body">
+            <form action="{{ url_for('admin_videos') }}" method="post">
+                <div class="mb-3"><label for="title" class="form-label">영상 제목</label><input type="text" class="form-control" id="title" name="title" required></div>
+                <div class="mb-3"><label for="youtube_url" class="form-label">유튜브 URL</label><input type="url" class="form-control" id="youtube_url" name="youtube_url" placeholder="https://www.youtube.com/watch?v=..." required></div>
+                <div class="mb-3"><label for="description" class="form-label">간단한 설명</label><textarea class="form-control" id="description" name="description" rows="3"></textarea></div>
+                <div class="mb-3 col-md-2"><label for="order" class="form-label">표시 순서</label><input type="number" class="form-control" id="order" name="order" value="99"></div>
+                <button type="submit" class="btn btn-primary">추가하기</button>
+            </form>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header">등록된 영상 목록</div>
+        <ul class="list-group list-group-flush">
+            {% for video in videos %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div><span class="badge bg-secondary me-2">{{ video.order }}</span> {{ video.title }}</div>
+                <a href="{{ url_for('delete_video', video_id=video.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('정말로 삭제하시겠습니까?');">삭제</a>
+            </li>
+            {% else %}
+            <li class="list-group-item text-center">등록된 영상이 없습니다.</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endblock %}
+    

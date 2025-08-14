@@ -1,0 +1,30 @@
+    <!-- templates/tour.html -->
+    {% extends "layout.html" %}
+    {% block title %}병원 둘러보기 - 연세미치과{% endblock %}
+    {% block content %}
+    <div class="container py-4">
+        <div class="p-4 p-md-5 mb-4 rounded-3 bg-light">
+            <h1 class="display-5 fw-bold">병원 둘러보기</h1>
+            <p class="col-md-8 fs-5">연세미치과는 환자분들께 편안하고 쾌적한 환경을 제공합니다.</p>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            {% for room in tour_list %}
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <img src="{{ room.imageUrl if room.imageUrl else 'https://placehold.co/600x400/eee/ccc?text=Image' }}" class="card-img-top" alt="{{ room.name }}" style="aspect-ratio: 16 / 10; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ room.name }}</h5>
+                        <p class="card-text">{{ room.description }}</p>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12">
+                <p class="text-center">현재 준비 중입니다.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endblock %}
+    

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>채널톡 테스트</title>
+</head>
+<body>
+
+    <h1>이 페이지는 채널톡 테스트용입니다.</h1>
+    <p>오른쪽 아래에 채널톡 버튼이 보이면, 스크립트 자체는 정상적으로 작동하는 것입니다.</p>
+
+    <!-- 실시간 상담을 위한 채널톡 스크립트 -->
+    <script>
+        (function() {
+          var w = window;
+          if (w.ChannelIO) {
+            return;
+          }
+          var ch = function() {
+            ch.c(arguments);
+          };
+          ch.q = [];
+          ch.c = function(args) {
+            ch.q.push(args);
+          };
+          w.ChannelIO = ch;
+          function l() {
+            if (w.ChannelIO.booted) {
+              return;
+            }
+            w.ChannelIO.booted = true;
+            var s = document.createElement('script');
+            s.type = 'text/javascript';
+            s.async = true;
+            s.src = 'https://cdn.channel.io/plugin/ch-plugin-web.js';
+            s.charset = 'UTF-8';
+            var x = document.getElementsByTagName('script')[0];
+            x.parentNode.insertBefore(s, x);
+          }
+          if (document.readyState === 'complete') {
+            l();
+          } else if (window.attachEvent) {
+            window.attachEvent('onload', l);
+          } else {
+            window.addEventListener('DOMContentLoaded', l, false);
+            window.addEventListener('load', l, false);
+          }
+        })();
+        ChannelIO('boot', {
+          "pluginKey": "46cbf216-3fc6-4537-a459-222d9790a398" 
+        });
+    </script>
+    <!-- 채널톡 스크립트 끝 -->
+
+</body>
+</html>

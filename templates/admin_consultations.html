@@ -1,0 +1,34 @@
+    <!-- templates/admin_consultations.html -->
+    {% extends "admin_layout.html" %}
+    {% block title %}1:1 상담 관리{% endblock %}
+    {% block content %}
+    <h2 class="mb-4">1:1 온라인 상담 관리</h2>
+    <div class="accordion" id="consultationAccordion">
+        {% for consult in consultations %}
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading-{{ consult.id }}">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{ consult.id }}" aria-expanded="false" aria-controls="collapse-{{ consult.id }}">
+                    <span class="badge me-2 {{ 'bg-danger' if consult.status == '답변대기' else 'bg-success' }}">{{ consult.status }}</span>
+                    <strong class="me-3">{{ consult.title }}</strong>
+                    <small class="text-muted"> (작성자: {{ consult.user_email }}, 작성일: {{ consult.timestamp.strftime('%Y-%m-%d') }})</small>
+                </button>
+            </h2>
+            <div id="collapse-{{ consult.id }}" class="accordion-collapse collapse" aria-labelledby="heading-{{ consult.id }}" data-bs-parent="#consultationAccordion">
+                <div class="accordion-body">
+                    <p><strong>질문 내용:</strong></p>
+                    <p style="white-space: pre-wrap;">{{ consult.question }}</p>
+                    <hr>
+                    <p><strong>답변 작성:</strong></p>
+                    <form action="{{ url_for('reply_consultation', consult_id=consult.id) }}" method="post">
+                        <textarea name="answer" class="form-control" rows="5" placeholder="답변을 입력하세요...">{{ consult.answer }}</textarea>
+                        <button type="submit" class="btn btn-primary btn-sm mt-2">답변 저장</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <p class="text-center">접수된 상담이 없습니다.</p>
+        {% endfor %}
+    </div>
+    {% endblock %}
+    

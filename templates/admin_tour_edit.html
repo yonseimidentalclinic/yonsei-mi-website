@@ -1,0 +1,36 @@
+    <!-- templates/admin_tour_edit.html -->
+    {% extends "admin_layout.html" %}
+    {% block title %}'{{ room.name }}' 수정{% endblock %}
+    {% block content %}
+    <h2 class="mb-4">'{{ room.name }}' 공간 정보 수정</h2>
+    <div class="card">
+        <div class="card-body">
+            <form action="{{ url_for('edit_tour_room', room_id=room.id) }}" method="post" enctype="multipart/form-data">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="name" class="form-label">공간 이름</label>
+                        <input type="text" class="form-control" id="name" name="name" value="{{ room.name }}" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="order" class="form-label">표시 순서</label>
+                        <input type="number" class="form-control" id="order" name="order" value="{{ room.order }}" required>
+                    </div>
+                    <div class="col-12">
+                        <label for="description" class="form-label">설명</label>
+                        <textarea class="form-control" id="description" name="description" rows="5">{{ room.description }}</textarea>
+                    </div>
+                    <div class="col-12">
+                        <label for="image" class="form-label">대표 이미지</label>
+                        {% if room.imageUrl %}<div class="mb-2"><img src="{{ room.imageUrl }}" alt="Current" class="img-thumbnail" width="200"><div class="form-check mt-2"><input class="form-check-input" type="checkbox" name="delete_image" id="delete_image"><label class="form-check-label" for="delete_image">기존 이미지 삭제</label></div></div>{% endif %}
+                        <input class="form-control" type="file" id="image" name="image" accept="image/*">
+                    </div>
+                </div>
+                <div class="mt-4 d-flex justify-content-end">
+                    <a href="{{ url_for('admin_tour') }}" class="btn btn-secondary me-2">취소</a>
+                    <button type="submit" class="btn btn-primary">수정 완료</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% endblock %}
+    

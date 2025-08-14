@@ -1,0 +1,24 @@
+<!-- templates/admin_pages.html -->
+{% extends "admin_layout.html" %}
+
+{% block title %}페이지 관리{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">페이지 관리</h2>
+<p>내용을 수정하고 싶은 페이지를 선택하세요.</p>
+
+<div class="list-group">
+    <!-- '병원 소개' 페이지 수정 링크 -->
+    <a href="{{ url_for('edit_page', page_name='about') }}" class="list-group-item list-group-item-action">
+        병원 소개 (About)
+    </a>
+    <!-- '의료진 소개' 페이지 수정 링크 -->
+    <a href="{{ url_for('edit_page', page_name='team') }}" class="list-group-item list-group-item-action">
+        의료진 소개 (Team)
+    </a>
+    <!-- 
+      나중에 '오시는 길'이나 다른 페이지를 추가하게 되면,
+      이 목록에 같은 방식으로 링크를 추가하면 됩니다.
+    -->
+</div>
+{% endblock %}

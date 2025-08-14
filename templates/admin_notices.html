@@ -1,0 +1,80 @@
+<!-- templates/admin_notices.html -->
+{% extends "admin_layout.html" %}
+
+{% block title %}공지사항 관리{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">공지사항 관리</h2>
+
+<!-- 새 공지사항 작성 폼 (기존과 동일) -->
+<div class="card mb-4">
+    <div class="card-header">새 공지사항 작성</div>
+    <div class="card-body">
+        <form action="/admin/notices/add" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="title" class="form-label">제목</label>
+                <input type="text" class="form-control" id="title" name="title" required>
+            </div>
+            <div class="mb-3">
+                <label for="content-editor" class="form-label">내용</label>
+                <textarea class="form-control" id="content-editor" name="content" rows="15"></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="image" class="form-label">대표 이미지 (선택 사항)</label>
+                <input class="form-control" type="file" id="image" name="image" accept="image/*">
+            </div>
+            <button type="submit" class="btn btn-primary">공지 등록</button>
+        </form>
+    </div>
+</div>
+
+<!-- 공지사항 목록 (기존과 동일) -->
+<div class="card">
+    <div class="card-header">공지사항 목록</div>
+    <div class="card-body">
+        <ul class="list-group">
+            {% for notice in notices %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    {% if notice.imageUrl %}
+                        <img src="{{ notice.imageUrl }}" alt="{{ notice.title }}" class="rounded me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                    {% endif %}
+                    <div>
+                        <h5>{{ notice.title }}</h5>
+                        <small class="text-muted">작성일: {{ notice.timestamp.strftime('%Y-%m-%d') }}</small>
+                    </div>
+                </div>
+                <div>
+                    <a href="{{ url_for('edit_notice', notice_id=notice.id) }}" class="btn btn-secondary btn-sm me-2">수정</a>
+                    <a href="{{ url_for('delete_notice', notice_id=notice.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('정말로 이 공지사항을 삭제하시겠습니까?');">삭제</a>
+                </div>
+            </li>
+            {% else %}
+            <li class="list-group-item text-center">작성된 공지사항이 없습니다.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // 페이지 로딩이 끝나면 SunEditor를 실행합니다.
+    window.onload = function() {
+        SUNEDITOR.create('content-editor', {
+            height: 400,
+            // 이미지 버튼을 제거하여 충돌을 방지합니다.
+            buttonList: [
+                ['undo', 'redo'],
+                ['font', 'fontSize', 'formatBlock'],
+                ['bold', 'underline', 'italic', 'strike'],
+                ['fontColor', 'hiliteColor'],
+                ['align', 'list'],
+                ['link', 'table'],
+                ['fullScreen', 'codeView']
+            ],
+            lang: 'ko'
+        });
+    }
+</script>
+{% endblock %}

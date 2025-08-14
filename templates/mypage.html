@@ -1,0 +1,71 @@
+<!-- templates/mypage.html -->
+{% extends "layout.html" %}
+{% block title %}마이페이지 - 연세미치과{% endblock %}
+{% block content %}
+<h2 class="mb-4">마이페이지</h2>
+
+<!-- 탭 메뉴 -->
+<ul class="nav nav-tabs" id="myPageTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="reservations-tab" data-bs-toggle="tab" data-bs-target="#reservations" type="button" role="tab" aria-controls="reservations" aria-selected="true">나의 예약 현황</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="consultations-tab" data-bs-toggle="tab" data-bs-target="#consultations" type="button" role="tab" aria-controls="consultations" aria-selected="false">1:1 온라인 상담</button>
+    </li>
+</ul>
+
+<!-- 탭 내용 -->
+<div class="tab-content" id="myPageTabContent">
+    <!-- 1. 나의 예약 현황 탭 -->
+    <div class="tab-pane fade show active" id="reservations" role="tabpanel" aria-labelledby="reservations-tab">
+        <div class="card card-body border-top-0">
+            <h4 class="card-title">예약 내역</h4>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead><tr><th>예약일시</th><th>진료항목</th><th>상태</th></tr></thead>
+                    <tbody>
+                        {% for r in reservations %}
+                        <tr>
+                            <td>{{ r.reservation_date }} {{ r.reservation_time }}</td>
+                            <td>{{ r.service }}</td>
+                            <td><span class="badge bg-primary">{{ r.status }}</span></td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="3" class="text-center">예약 내역이 없습니다.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 1:1 온라인 상담 탭 -->
+    <div class="tab-pane fade" id="consultations" role="tabpanel" aria-labelledby="consultations-tab">
+        <div class="card card-body border-top-0">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="card-title mb-0">상담 내역</h4>
+                <a href="{{ url_for('new_consultation') }}" class="btn btn-primary btn-sm">새 상담 글쓰기</a>
+            </div>
+            <div class="list-group">
+                {% for consult in consultations %}
+                <div class="list-group-item">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">{{ consult.title }}</h5>
+                        <small>{{ consult.timestamp.strftime('%Y-%m-%d') }}</small>
+                    </div>
+                    <p class="mb-1">질문: {{ consult.question }}</p>
+                    <small>상태: <span class="badge {{ 'bg-danger' if consult.status == '답변대기' else 'bg-success' }}">{{ consult.status }}</span></small>
+                    {% if consult.status == '답변완료' %}
+                    <div class="alert alert-info mt-2 mb-0" role="alert">
+                        <strong>답변:</strong> {{ consult.answer }}
+                    </div>
+                    {% endif %}
+                </div>
+                {% else %}
+                <p class="text-center p-3">작성한 상담 내역이 없습니다.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

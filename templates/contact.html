@@ -1,0 +1,26 @@
+<!-- templates/contact.html -->
+{% extends "layout.html" %}
+
+{% block title %}온라인 문의 - 연세미치과{% endblock %}
+
+{% block content %}
+<h2>온라인 문의</h2>
+<p>궁금하신 점을 남겨주시면, 확인 후 신속하게 답변드리겠습니다.</p>
+
+<!-- 문의 내용을 app.py의 /contact 경로로 보내는(POST) 폼 -->
+<form action="/contact" method="post">
+    <div class="mb-3">
+        <label for="name" class="form-label">이름</label>
+        <input type="text" class="form-control" id="name" name="name" required>
+    </div>
+    <div class="mb-3">
+        <label for="phone" class="form-label">연락처</label>
+        <input type="tel" class="form-control" id="phone" name="phone" placeholder="010-1234-5678" required>
+    </div>
+    <div class="mb-3">
+        <label for="message" class="form-label">문의 내용</label>
+        <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">문의 접수</button>
+</form>
+{% endblock %}

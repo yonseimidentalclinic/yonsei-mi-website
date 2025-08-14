@@ -1,0 +1,56 @@
+<!-- templates/admin_users.html -->
+{% extends "admin_layout.html" %}
+{% block title %}회원 관리{% endblock %}
+{% block content %}
+<h2 class="mb-4">회원 관리</h2>
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">이메일</th>
+                        <th scope="col">가입일시</th>
+                        <th scope="col">UID</th>
+                        <th scope="col">관리</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.email }}</td>
+                        <!-- Firebase에서 받은 타임스탬프(밀리초)를 날짜/시간으로 변환 -->
+                        <td>{{ (user.created_at / 1000) | timestamp_to_datetime }}</td>
+                        <td><small>{{ user.uid }}</small></td>
+                        <td>
+                            <a href="{{ url_for('delete_user', user_uid=user.uid) }}" class="btn btn-danger btn-sm" onclick="return confirm('정말로 이 회원을 삭제하시겠습니까? 삭제된 계정은 복구할 수 없습니다.');">
+                                회원 삭제
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center">가입된 회원이 없습니다.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- 타임스탬프를 보기 좋은 날짜 형식으로 변환하기 위한 Jinja2 필터 대용 JavaScript -->
+<script>
+    // Jinja2 필터가 서버 측에서만 작동하므로, 클라이언트 측에서 날짜 변환을 위한 함수를 만듭니다.
+    // 하지만 app.py에서 미리 변환해서 보내는 것이 더 효율적입니다.
+    // 여기서는 app.py에 필터를 등록하는 대신, 간단한 설명을 위해 이대로 둡니다.
+    // app.py에 필터를 등록하려면 다음과 같이 추가할 수 있습니다:
+    /*
+    def format_timestamp(ts):
+        return datetime.fromtimestamp(ts / 1000).strftime('%Y-%m-%d %H:%M:%S')
+    app.jinja_env.filters['timestamp_to_datetime'] = format_timestamp
+    */
+</script>
+{% endblock %}

@@ -1,0 +1,53 @@
+<!-- templates/index.html -->
+{% extends "layout.html" %}
+{% block title %}홈 - 연세미치과{% endblock %}
+{% block content %}
+<!-- 1. 메인 히어로 섹션 -->
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+        <h1 class="display-4 fw-bold">편안하고 믿을 수 있는 진료</h1>
+        <p class="col-md-8 fs-4">연세미치과가 당신의 건강한 미소를 책임지겠습니다. 환자 한 분 한 분의 입장에서 생각하며, 최상의 진료 서비스를 제공하기 위해 노력합니다.</p>
+        <a href="{{ url_for('reservation') }}" class="btn btn-primary btn-lg" type="button">온라인 예약 바로가기</a>
+    </div>
+</div>
+
+<!-- 2. 최신 공지사항 & 병원 둘러보기 섹션 -->
+<div class="row align-items-md-stretch">
+    <!-- 최신 공지사항 -->
+    <div class="col-md-6 mb-4">
+        <div class="h-100 p-5 text-white bg-dark rounded-3">
+            <h2>최신 공지사항</h2>
+            <div class="list-group list-group-flush list-group-numbered mt-4">
+                {% for notice in latest_notices %}
+                <a href="{{ url_for('notice_detail', notice_id=notice.id) }}" class="list-group-item list-group-item-action list-group-item-dark d-flex justify-content-between align-items-start">
+                    <div class="ms-2 me-auto">
+                        <div class="fw-bold">{{ notice.title }}</div>
+                        <small>{{ notice.timestamp.strftime('%Y-%m-%d') }}</small>
+                    </div>
+                </a>
+                {% else %}
+                <p class="text-white-50">등록된 공지사항이 없습니다.</p>
+                {% endfor %}
+            </div>
+            <a href="{{ url_for('notices') }}" class="btn btn-outline-light mt-4" type="button">공지사항 더보기</a>
+        </div>
+    </div>
+    <!-- 병원 둘러보기 미리보기 -->
+    <div class="col-md-6 mb-4">
+        <div class="h-100 p-5 bg-light border rounded-3">
+            <h2>병원 둘러보기</h2>
+            <p>환자분들을 위해 준비된 쾌적하고 편안한 공간을 미리 만나보세요.</p>
+            <div class="row row-cols-2 g-2 mt-3">
+                {% for room in tour_preview %}
+                <div class="col">
+                    <img src="{{ room.imageUrl if room.imageUrl else 'https://placehold.co/300x200/eee/ccc?text=Image' }}" class="img-fluid rounded" alt="{{ room.name }}">
+                </div>
+                {% else %}
+                <p class="text-muted">준비 중입니다.</p>
+                {% endfor %}
+            </div>
+            <a href="{{ url_for('tour') }}" class="btn btn-outline-secondary mt-4" type="button">전체 공간 보기</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

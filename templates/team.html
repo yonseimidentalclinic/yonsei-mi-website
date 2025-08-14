@@ -1,0 +1,30 @@
+<!-- templates/team.html -->
+{% extends "layout.html" %}
+
+{% block title %}의료진 소개 - 연세미치과{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- 페이지 상단 제목 영역 -->
+    <div class="p-4 p-md-5 mb-4 rounded-3 bg-light">
+        <div class="container-fluid">
+            <h1 class="display-5 fw-bold">의료진 소개</h1>
+            <p class="col-md-8 fs-5">
+                풍부한 경험과 노하우를 갖춘 연세미치과의 전문 의료진을 소개합니다.
+            </p>
+        </div>
+    </div>
+
+    <!-- 관리자 페이지에서 업로드한 이미지가 있을 경우에만 표시됩니다. -->
+    {% if image_url %}
+        <div class="text-center mb-4">
+            <img src="{{ image_url }}" class="img-fluid rounded shadow-sm" alt="의료진 소개 이미지" style="max-height: 450px;">
+        </div>
+    {% endif %}
+
+    <!-- SunEditor로 작성된 내용이 HTML 형식 그대로 출력됩니다. -->
+    <div class="content-body p-4 bg-white rounded border">
+        {{ content|safe }}
+    </div>
+</div>
+{% endblock %}

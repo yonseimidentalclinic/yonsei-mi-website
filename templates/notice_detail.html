@@ -1,0 +1,30 @@
+<!-- templates/notice_detail.html -->
+{% extends "layout.html" %}
+
+{% block title %}{{ notice.title }} - 공지사항{% endblock %}
+
+{% block content %}
+<!-- 첨부된 이미지가 있을 경우에만 표시합니다. -->
+{% if notice.imageUrl %}
+    <!-- ★ 이미지 크기 조절을 위해 style 속성을 추가합니다. ★ -->
+    <img 
+        src="{{ notice.imageUrl }}" 
+        class="img-fluid rounded mb-4" 
+        alt="{{ notice.title }}" 
+        style="max-height: 500px; display: block; margin: 0 auto;"
+    >
+{% endif %}
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="mb-0">{{ notice.title }}</h2>
+        <small class="text-muted">작성일: {{ notice.timestamp.strftime('%Y-%m-%d') }}</small>
+    </div>
+    <div class="card-body">
+        <div class="card-text">{{ notice.content|safe }}</div>
+    </div>
+</div>
+<div class="mt-4">
+    <a href="{{ url_for('notices') }}" class="btn btn-primary">목록으로 돌아가기</a>
+</div>
+{% endblock %}
